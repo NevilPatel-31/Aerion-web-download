@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aerion — Calm Everyday Asthma Care &amp; Emergency Management</title>
+    <meta
+      name="description"
+      content="Aerion shifts respiratory care from reactive crisis management to proactive daily prevention on Android — with live AQI alerts, inhaler reminders, caregiver portals, Hindi/English AI guidance, wearable BPM & SpO2 sync, and one-tap SOS."
+    />
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      (function () {
+        try {
+          if (window.sessionStorage.getItem('aerion-theme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch (err) {
+          /* Ignore storage access restrictions */
+        }
+      })();
+    </script>
+
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    
+    <div class="ambient-canvas" aria-hidden="true">
+      <div class="ambient-orb ambient-orb--warm"></div>
+      <div class="ambient-orb ambient-orb--blue"></div>
+    </div>
+
+     
+    <div id="particle-layer" class="particle-layer" aria-hidden="true"></div>
+
+    
+    <section
+      id="screen-splash"
+      class="screen--splash is-active"
+      aria-label="Aerion welcome animation"
+    >
+      <div id="splash-black-veil" class="splash-black-veil" aria-hidden="true"></div>
+
+      <div id="splash-logo-mover" class="splash-logo-mover">
+        
+        <svg
+          id="splash-emblem-svg"
+          class="splash-emblem-svg"
+          viewBox="0 0 200 200"
+          aria-hidden="true"
+        >
+          <defs>
+            <radialGradient id="splash-mist-grad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96" />
+              <stop offset="45%" stop-color="#ffffff" stop-opacity="0.52" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+            </radialGradient>
+
+            <filter
+              id="splash-mist-blur"
+              x="-60%"
+              y="-60%"
+              width="220%"
+              height="220%"
+            >
+              <feGaussianBlur stdDeviation="5.5" />
+            </filter>
+
+            <clipPath id="splash-clip-leg">
+              <rect
+                id="splash-leg-clip-rect"
+                x="90"
+                y="42"
+                width="90"
+                height="0"
+              />
+            </clipPath>
+
+            <clipPath id="splash-clip-cloud">
+              <circle
+                id="splash-cloud-clip-circle"
+                cx="46"
+                cy="132"
+                r="0"
+              />
+            </clipPath>
+          </defs>
+
+           
+          <ellipse
+            id="splash-mist-puff"
+            cx="24"
+            cy="141"
+            rx="10"
+            ry="6"
+            fill="url(#splash-mist-grad)"
+            filter="url(#splash-mist-blur)"
+            opacity="0"
+          />
+
+           
+          <g clip-path="url(#splash-clip-cloud)">
+            <path
+              id="splash-cloud-shape"
+              d="M 24 151 C 16 147, 13 139, 13 128 C 13 111, 28 102, 46 105 C 50 106, 52 107, 54 108 C 51 94, 58 81, 74 81 C 92 79, 114 78, 129 81 C 143 84, 150 97, 147 109 C 154 105.5, 162 105, 169 107 C 182 110, 187 123, 187 134 C 187 143, 183 149, 176 151 Z"
+              fill="#ffffff"
+            />
+          </g>
+
+           
+          <g id="splash-a-group">
+            <g clip-path="url(#splash-clip-leg)">
+              <path
+                d="M 113 48 L 164 160 L 150 160 L 106 64 Z"
+                fill="#8bc7f0"
+                stroke="#000000"
+                stroke-width="2.6"
+                stroke-linejoin="round"
+              />
+            </g>
+
+            <g
+              id="splash-a-crossbar"
+              transform="translate(141, 0) scale(0, 1) translate(-141, 0)"
+            >
+              <path
+                d="M 101 124 L 141 123 L 146 135 L 101 136 Z"
+                fill="#8bc7f0"
+              />
+              <path
+                d="M 135 123.3 L 101 124 L 101 136 L 140 135.2"
+                fill="none"
+                stroke="#000000"
+                stroke-width="2.6"
+                stroke-linejoin="round"
+              />
+            </g>
+          </g>
+
+           
+          <g id="splash-inhaler-pivot" opacity="0">
+            <!-- Blue top cap rendered behind sleeve collar for clean press-down depth -->
+            <g transform="translate(98, 59) rotate(13.5)">
+              <g id="splash-inhaler-cap" transform="translate(0, -6)">
+                <path
+                  d="M -15.5 14 L -14.5 -14 C -10.5 -22, 10.5 -22, 14.5 -14 L 15.5 14 Z"
+                  fill="#8bc7f0"
+                  stroke="#000000"
+                  stroke-width="2.6"
+                  stroke-linejoin="round"
+                />
+              </g>
+            </g>
+
+             
+            <path
+              d="M 78 59 C 80 51, 112 56, 116 69 C 117 72, 116 76, 115 80 L 99 152 C 97.5 157.5, 95 160, 90 160 L 36 160 C 30.5 156.5, 28 149.5, 28 142 C 28 134.5, 32 128, 37.5 125 L 62 125 L 78 59 Z"
+              fill="#dde1e4"
+              stroke="#000000"
+              stroke-width="2.6"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M 107.5 72 L 94.5 128"
+              fill="none"
+              stroke="#000000"
+              stroke-width="2.3"
+              stroke-linecap="round"
+            />
+            <circle cx="93" cy="135.5" r="1.8" fill="#000000" />
+          </g>
+        </svg>
+      </div>
+    </section>
+
+     
+    <header
+      id="site-header"
+      class="site-header"
+      aria-hidden="true"
+      aria-label="Primary navigation"
+    >
+      <div class="site-header__inner">
+        <button
+          type="button"
+          class="header-brand-btn tactile"
+          data-go="download"
+          data-scroll-top-if-active
+          data-particles
+          aria-label="Aerion home"
+        >
+          <span class="aerion-logo-frame aerion-logo-frame--header">
+             
+            <img
+              src="./assets/logo.png"
+              alt="Aerion logo"
+              class="aerion-logo-img"
+              data-aerion-logo
+            />
+          </span>
+          <span class="brand-wordmark brand-wordmark--header">Aerion</span>
+        </button>
+
+        <nav class="header-nav" aria-label="Site sections">
+          <button
+            type="button"
+            class="nav-pill tactile"
+            data-go="download"
+            data-nav-target="download"
+            data-particles
+          >
+            <span>Download</span>
+          </button>
+          <button
+            type="button"
+            class="nav-pill tactile"
+            data-go="knowledge"
+            data-nav-target="knowledge"
+            data-particles
+          >
+            <span>Awareness</span>
+          </button>
+          <button
+            type="button"
+            class="nav-pill nav-pill--subtle tactile"
+            data-go="q1"
+            data-particles
+            aria-label="Restart guided onboarding"
+            title="Restart onboarding"
+          >
+            <svg
+              class="icon-svg icon-svg--sm morph-home-icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span class="nav-pill__label">Home</span>
+          </button>
+
+          <button
+            type="button"
+            id="theme-toggle"
+            class="theme-toggle tactile"
+            data-theme-toggle
+            aria-label="Toggle dark mode"
+            aria-pressed="false"
+            title="Switch theme"
+          >
+            
+            <svg
+              class="icon-svg theme-toggle__icon theme-toggle__icon--moon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" />
+            </svg>
+             
+            <svg
+              class="icon-svg theme-toggle__icon theme-toggle__icon--sun"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4.25" />
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="elastic-stage" class="app-root">
+      
+      <section
+        id="screen-q1"
+        class="screen screen--question"
+        aria-labelledby="q1-heading"
+        hidden
+      >
+        <div class="question-stage">
+          <div class="question-top-row">
+            <div class="question-brand-badge">
+              <span
+                id="q1-logo-badge"
+                class="aerion-logo-frame aerion-logo-frame--badge"
+              >
+                <!-- AERION_LOGO_SRC -->
+                <img
+                  src="./assets/logo.png"
+                  alt="Aerion logo"
+                  class="aerion-logo-img"
+                  data-aerion-logo
+                />
+              </span>
+              <span class="brand-wordmark brand-wordmark--badge">Aerion</span>
+            </div>
+            <div class="question-top-actions">
+              <span class="step-caption">Step 1 of 2</span>
+              <button
+                type="button"
+                id="q1-theme-toggle"
+                class="theme-toggle tactile"
+                data-theme-toggle
+                aria-label="Toggle dark mode"
+                aria-pressed="false"
+                title="Switch theme"
+              >
+                <svg
+                  class="icon-svg theme-toggle__icon theme-toggle__icon--moon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" />
+                </svg>
+                <svg
+                  class="icon-svg theme-toggle__icon theme-toggle__icon--sun"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="4.25" />
+                  <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="question-copy">
+            <h1 id="q1-heading" class="question-heading">
+              Are you an asthma patient?
+            </h1>
+            <p class="question-subcopy">
+              We’ll guide you either directly to the Aerion Android app or show
+              how we’re working to make everyday breathing safer.
+            </p>
+          </div>
+
+          <div class="question-actions">
+            <button
+              type="button"
+              id="q1-yes-btn"
+              class="pill-btn pill-btn--primary tactile"
+              data-go="download"
+              data-particles
+            >
+              <span>Yes</span>
+            </button>
+            <button
+              type="button"
+              id="q1-no-btn"
+              class="pill-btn pill-btn--tonal-blue tactile"
+              data-go="q2"
+              data-particles
+            >
+              <span>No</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      
+      <section
+        id="screen-q2"
+        class="screen screen--question"
+        aria-labelledby="q2-heading"
+        hidden
+      >
+        <div class="question-stage">
+          <div class="question-top-row">
+            <div class="question-brand-badge">
+              <span
+                id="q2-logo-badge"
+                class="aerion-logo-frame aerion-logo-frame--badge"
+              >
+                 
+                <img
+                  src="./assets/logo.png"
+                  alt="Aerion logo"
+                  class="aerion-logo-img"
+                  data-aerion-logo
+                />
+              </span>
+              <span class="brand-wordmark brand-wordmark--badge">Aerion</span>
+            </div>
+            <div class="question-top-actions">
+              <span class="step-caption">Step 2 of 2</span>
+              <button
+                type="button"
+                id="q2-theme-toggle"
+                class="theme-toggle tactile"
+                data-theme-toggle
+                aria-label="Toggle dark mode"
+                aria-pressed="false"
+                title="Switch theme"
+              >
+                <svg
+                  class="icon-svg theme-toggle__icon theme-toggle__icon--moon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" />
+                </svg>
+                <svg
+                  class="icon-svg theme-toggle__icon theme-toggle__icon--sun"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="4.25" />
+                  <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="question-copy">
+            <h1 id="q2-heading" class="question-heading">
+              Do you know someone who’s suffering from Asthma?
+            </h1>
+            <p class="question-subcopy">
+              A family member or a close friend — Aerion keeps caregivers
+              connected, or you can explore what we do and asthma first aid.
+            </p>
+          </div>
+
+          <div class="question-actions">
+            <button
+              type="button"
+              id="q2-yes-btn"
+              class="pill-btn pill-btn--primary tactile"
+              data-go="download"
+              data-particles
+            >
+              <span>Yes</span>
+            </button>
+            <button
+              type="button"
+              id="q2-no-btn"
+              class="pill-btn pill-btn--tonal-blue tactile"
+              data-go="knowledge"
+              data-particles
+            >
+              <span>No</span>
+            </button>
+          </div>
+
+          <div class="question-footer">
+            <button
+              type="button"
+              id="q2-back-btn"
+              class="back-link-btn tactile"
+              data-go="q1"
+              data-particles
+            >
+              <svg
+                class="icon-svg icon-svg--sm morph-arrow-left"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M19 12H5" />
+                <path d="m12 19-7-7 7-7" />
+              </svg>
+              <span>Back</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+       
+      <section
+        id="screen-download"
+        class="screen"
+        aria-labelledby="download-facts-heading"
+        hidden
+      >
+        <div class="page-shell">
+          <!-- Brief Skeleton Loading Screen -->
+          <div
+            id="download-skeleton"
+            class="page-skeleton skeleton-stack"
+            aria-hidden="true"
+            hidden
+          >
+            <div class="skeleton-lines">
+              <div class="skeleton-bar" style="width: 150px; height: 12px"></div>
+              <div class="skeleton-bar" style="width: min(360px, 85%); height: 28px"></div>
+            </div>
+            <div class="skeleton-stats-row">
+              <div class="skeleton-bar" style="height: 54px; border-radius: 16px"></div>
+              <div class="skeleton-bar" style="height: 54px; border-radius: 16px"></div>
+              <div class="skeleton-bar" style="height: 54px; border-radius: 16px"></div>
+              <div class="skeleton-bar" style="height: 54px; border-radius: 16px"></div>
+            </div>
+            <div class="skeleton-center">
+              <div class="skeleton-bar" style="width: 260px; height: 54px"></div>
+            </div>
+            <div class="skeleton-rows">
+              <div class="skeleton-feature-row">
+                <div class="skeleton-bar skeleton-icon"></div>
+                <div class="skeleton-lines">
+                  <div class="skeleton-bar" style="width: 65%; height: 16px"></div>
+                  <div class="skeleton-bar" style="width: 92%; height: 12px"></div>
+                </div>
+              </div>
+              <div class="skeleton-feature-row">
+                <div class="skeleton-bar skeleton-icon"></div>
+                <div class="skeleton-lines">
+                  <div class="skeleton-bar" style="width: 60%; height: 16px"></div>
+                  <div class="skeleton-bar" style="width: 88%; height: 12px"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="download-content" class="page-content">
+             
+            <section
+              class="facts-section stagger-item"
+              style="--stagger-index: 0"
+              aria-labelledby="download-facts-heading"
+            >
+              <div class="section-header">
+                <span class="section-eyebrow">Facts &amp; Global Impact</span>
+                <h1 id="download-facts-heading" class="section-heading">
+                  Why proactive daily asthma care matters
+                </h1>
+              </div>
+
+               
+              <div class="stats-strip" aria-label="Key asthma statistics">
+                <div class="stat-item">
+                  <span
+                    class="stat-number"
+                    data-counter-target="300"
+                    data-counter-suffix="M+"
+                    >300M+</span
+                  >
+                  <span class="stat-label"
+                    >People living with asthma globally</span
+                  >
+                </div>
+                <div class="stat-item">
+                  <span
+                    class="stat-number"
+                    data-counter-target="250000"
+                    data-counter-comma="true"
+                    >250,000</span
+                  >
+                  <span class="stat-label"
+                    >Premature deaths each year (WHO)*</span
+                  >
+                </div>
+                <div class="stat-item">
+                  <span
+                    class="stat-number stat-number--accent"
+                    data-counter-target="46"
+                    data-counter-suffix="%"
+                    >46%</span
+                  >
+                  <span class="stat-label"
+                    >India’s share of global asthma deaths**</span
+                  >
+                </div>
+                <div class="stat-item">
+                  <span
+                    class="stat-number stat-number--accent"
+                    data-counter-target="200000"
+                    data-counter-comma="true"
+                    >200,000</span
+                  >
+                  <span class="stat-label"
+                    >Estimated annual deaths in India**</span
+                  >
+                </div>
+              </div>
+
+              <div class="facts-copy">
+                <p class="facts-paragraph">
+                  Asthma is a serious global health problem affecting at least
+                  300 million people, with a high global burden of disability.
+                  Despite major advances in the treatment of asthma and the
+                  development of several asthma guidelines over the past
+                  decades, people still die of asthma currently. According to
+                  WHO estimates, approximately 250,000 people die prematurely
+                  each year from asthma.*
+                </p>
+
+                <p class="facts-paragraph">
+                  The primary epidemiological dataset cited for India's 46%
+                  share of global asthma deaths (up from 43% in the 2019 GBD
+                  report) and the estimated 200,000 annual deaths.**
+                </p>
+
+                <p class="facts-paragraph facts-paragraph--mission">
+                  Aerion helps address India’s asthma mortality crisis by
+                  shifting respiratory care from reactive crisis management to
+                  proactive daily prevention. By bridging critical gaps in
+                  preventive adherence, environmental awareness, and early
+                  symptom recognition, the app empowers individuals to manage
+                  airway inflammation before it escalates—supporting healthier
+                  lungs, timely intervention, and safer everyday living.
+                </p>
+
+                <div class="facts-citations">
+                  <span>* (according to a 2016 review by D’Amato et al.)</span>
+                  <span
+                    >** (according to Global Burden of Disease report from 2019
+                    and 2021)</span
+                  >
+                </div>
+              </div>
+            </section>
+
+            <div class="editorial-divider" aria-hidden="true"></div>
+
+             
+            <section
+              class="install-section stagger-item"
+              style="--stagger-index: 2"
+              aria-labelledby="download-install-heading"
+            >
+              <span class="section-eyebrow">Install Aerion</span>
+              <h2 id="download-install-heading" class="hero-headline">
+                Breathe easier with calm, everyday asthma care.
+              </h2>
+
+              <div class="install-cta-group">
+                <!-- AERION_DOWNLOAD_URL -->
+                <a
+                  id="download-app-cta"
+                  href="https://github.com/milins369/Asthma-Care-Emergency/releases/latest/download/Aerion-release.apk"
+                  class="pill-btn pill-btn--download pill-btn--halo download-cta-btn tactile"
+                  data-particles
+                >
+                  <span class="morph-icon" aria-hidden="true">
+                    <svg class="morph-icon__default" viewBox="0 0 24 24">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    <svg class="morph-icon__alt" viewBox="0 0 24 24">
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </span>
+                  <span>Download for Android</span>
+                </a>
+
+                <div class="platform-note">
+                  <span class="platform-note__android">
+                    <svg
+                      class="icon-svg icon-svg--sm"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <rect x="6" y="3" width="12" height="18" rx="2.5" />
+                      <path d="M10 18h4" />
+                    </svg>
+                    <span>Currently available on Android only</span>
+                  </span>
+                  <span class="platform-note__ios">
+                    (We're working for iOS :) )
+                  </span>
+                </div>
+
+                <p
+                  id="download-placeholder-notice"
+                  class="download-placeholder-notice"
+                  role="status"
+                  hidden
+                >
+                  Download URL placeholder active: replace
+                  <code>YOUR_DOWNLOAD_LINK</code> in
+                  <code>index.html</code> or <code>js/config.js</code> with your
+                  live Android APK or Play Store link.
+                </p>
+              </div>
+            </section>
+
+            <div class="editorial-divider" aria-hidden="true"></div>
+
+            <!-- Features Section (All 11 Aerion Features) -->
+            <section
+              class="features-section"
+              aria-labelledby="download-features-heading"
+            >
+              <div
+                class="section-header stagger-item"
+                style="--stagger-index: 3"
+              >
+                <span class="section-eyebrow">Features</span>
+                <h2 id="download-features-heading" class="section-heading">
+                  Built for calm daily prevention &amp; rapid support
+                </h2>
+              </div>
+
+              <div class="features-list">
+                <!-- Dedicated Patient & Caregiver Portals -->
+                <article
+                  class="feature-row stagger-item"
+                  style="--stagger-index: 4"
+                >
+                  <span class="icon-halo" aria-hidden="true">
+                    <svg class="icon-svg" viewBox="0 0 24 24">
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                  </span>
+                  <div class="feature-row__text">
+                    <h3 class="feature-row__title">
+                      Dedicated Patient &amp; Caregiver Portals
+                    </h3>
+                    <p class="feature-row__desc">
+                      Separate login and signup flows provide customized
+                      interfaces tailored to the unique needs of both patients
+                      and caregivers. Caregivers gain complete visibility into
+                      their linked patient’s vitals, medication logs, triggers,
+                      and daily health reports. This shared transparency enables
+                      family members to monitor respiratory trends remotely and
+                      step in early with support.
+                    </p>
+                  </div>
+                </article>
+
+                <!-- Trigger Tracking -->
+                <article
+                  class="feature-row stagger-item"
+                  style="--stagger-index: 5"
+                >
+                  <span class="icon-halo icon-halo--warm" aria-hidden="true">
+                    <svg class="icon-svg" viewBox="0 0 24 24">
+                      <path d="M12 2v2" />
+                      <path d="m4.93 4.93 1.41 1.41" />
+                      <path d="M20 12h2" />
+                      <path d="m19.07 4.93-1.41 1.41" />
+                      <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128" />
+                      <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z" />
+                    </svg>
+                  </span>
+                  <div class="feature-row__text">
+                    <h3 class="feature-row__title">Trigger Tracking</h3>
+                    <p class="feature-row__desc">
+                      Patients can easily log personal asthma triggers such as
+                      dust, smoke, weather shifts, or allergens. Over time, this
+                      helps identify recurring patterns behind flare-ups.
+                      Recognizing these triggers empowers patients to avoid
+                      high-risk situations before symptoms start.
+                    </p>
+                  </div>
+                </article>
+
+                <!-- Inhaler and Medication Reminders -->
+                <article
+                  class="feature-row stagger-item"
+                  style="--stagger-index: 6"
+                >
+                  <span class="icon-halo" aria-hidden="true">
+                    <svg class="icon-svg" viewBox="0 0 24 24">
+                      <circle cx="12" cy="13" r="8" />
+                      <path d="M12 9v4l2 2" />
+                      <path d="M5 3 2 6" />
+                      <path d="m22 6-3-3" />
+                      <path d="M6.38 18.7 4 21" />
+                      <path d="M17.64 18.67 20 21" />
+                    </svg>
+                  </span>
+                  <div class="feature-row__text">
+                    <h3 class="feature-row__title">
+                      Inhaler and Medication Reminders
+                    </h3>
+                    <p class="feature-row__desc">
+                      Timely alerts ensure patients never miss their daily
+                      controller inhalers or prescribed medications. Consistent
+                      adherence helps keep airway inflammation under control and
+                      reduces reliance on rescue treatments. It turns complex
+                      medication schedules into a simple daily habit.
+                    </p>
+                  </div>
+                </article>
+
+                <!-- Live AQI Monitoring -->
+                <article
+                  class="feature-row stagger-item"
+                  style="--stagger-index: 7"
+                >
+                  <span class="icon-halo" aria-hidden="true">
+                    <svg class="icon-svg" viewBox="0 0 24 24">
+                      <path d="M9.59 4.59A2 2 0 1 1 11 8H2" />
+                      <path d="M12.59 19.41A2 2 0 1 0 14 16H2" />
+                      <path d="M17.73 7.73A2.5 2.5 0 1 1 19.5 12H2" />
+                    </svg>
+                  </span>
+                  <div class="feature-row__text">
+                    <h3 class="feature-row__title">Live AQI Monitoring</h3>
+                    <p class="feature-row__desc">
+                      Real-time local Air Quality Index updates keep patients
+                      informed about surrounding pollution levels. When air
+                      quality drops, users can take early precautions like
+                      staying indoors or wearing a mask. This proactive
+                      awareness helps prevent pollution-induced asthma attacks.
+                    </p>
+                  </div>
+                </article>
+
+                <!-- Daily Guided Breathwork -->
+                <article
+                  class="feature-row stagger-item"
+                  style="--stagger-index: 8"
+                >
+                  <span class="icon-halo icon-halo--warm" aria-hidden="true">
+                    <svg class="icon-svg" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="9" />
+                      <circle cx="12" cy="12" r="5.2" />
+                      <circle cx="12" cy="12" r="1.6" />
+                    </svg>
+                  </span>
+                  <div class="feature-row__text">
+                    <div class="feature-row__heading-line">
+                      <h3 class="feature-row__title">
+                        Daily Guided Breathwork
+                      </h3>
+                      <span class="feature-lang-tag"
+                        >(Available in both Hindi/English)</span
+                      >
+                    </div>
+                    <p class="feature-row__desc">
+                      Structured, easy-to-follow breathing exercises help
+                      strengthen respiratory muscles and calm airways.
+                      Practicing daily breathwork supports better lung capacity
+                      and reduces stress-related breathing issues. It gives
+                      patients a simple, drug-free tool to support everyday lung
+                      health.
+                    </p>
+                  </div>
+                </article>
+
+                <!-- AI-Powered FAQ Chatbot -->
+                <article
+                  class="feature-row stagger-item"
+                  style="--stagger-index: 9"
+                >
+                  <span class="icon-halo" aria-hidden="true">
+                    <svg class="icon-svg" viewBox="0 0 24 24">
+                      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                      <path d="M9 12h.01" />
+                      <path d="M12 12h.01" />
+                      <path d="M15 12h.01" />
+                    </svg>
+                  </span>
+                  <div class="feature-row__text">
+                    <h3 class="feature-row__title">
+                      AI-Powered FAQ Chatbot
+                    </h3>
+                    <p class="feature-row__desc">
+                      An intelligent chatbot provides instant, reliable answers
+                      to common questions about asthma care and symptoms.
+                      Patients get clear guidance whenever doubts arise without
+                      waiting for a clinic visit. This helps eliminate confusion
+                      and dangerous myths around asthma management.
+                    </p>
+                  </div>
+                </article>
+
+                <!-- Mandatory AI Voice Chat -->
+                <article
+                  class="feature-row stagger-item"
+                  style="--stagger-index: 10"
+                >
+                  <span class="icon-halo icon-halo--warm" aria-hidden="true">
+                    <svg class="icon-svg" viewBox="0 0 24 24">
+                      <path
+                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                      />
+                      <path d="M14.05 2a9 9 0 0 1 8 7.94" />
+                      <path d="M14.05 6A5 5 0 0 1 18 10" />
+                    </svg>
+                  </span>
+                  <div class="feature-row__text">
+                    <div class="feature-row__heading-line">
+                      <h3 class="feature-row__title">
+                        Mandatory AI Voice Chat
+                      </h3>
+                      <span class="feature-lang-tag"
+                        >(Available in both Hindi/English)</span
+                      >
+                    </div>
+                    <p class="feature-row__desc">
+                      Every patient gets access to a voice-first AI assistant
+                      designed for effortless, hands-free interaction. Speaking
+                      naturally removes literacy barriers and makes the app
+                      accessible during moments of breathlessness. It ensures
+                      personalized guidance is always just a conversation away.
+                    </p>
+                  </div>
+                </article>
+
+                <!-- Inhaler Technique Guide -->
+                <article
+                  class="feature-row stagger-item"
+                  style="--stagger-index: 11"
+                >
+                  <span class="icon-halo" aria-hidden="true">
+                    <svg class="icon-svg" viewBox="0 0 24 24">
+                      <path d="M12 3v7" />
+                      <path
+                        d="M12 10c-2.2 0-4.6 1.1-6.1 3.5-1.3 2.1-1.5 5.4-.4 6.5 1.3 1.3 4.5.3 5.5-2.3V10"
+                      />
+                      <path
+                        d="M12 10c2.2 0 4.6 1.1 6.1 3.5 1.3 2.1 1.5 5.4.4 6.5-1.3 1.3-4.5.3-5.5-2.3V10"
+                      />
+                    </svg>
+                  </span>
+                  <div class="feature-row__text">
+                    <h3 class="feature-row__title">
+                      Inhaler Technique Guide
+                    </h3>
+                    <p class="feature-row__desc">
+                      Step-by-step visual instructions teach patients how to use
+                      their inhalers accurately every single time. Proper
+                      technique ensures medication reaches deep into the lungs
+                      rather than staying in the throat. Mastering this simple
+                      skill dramatically improves treatment effectiveness.
+                    </p>
+                  </div>
+                </article>
+
+                <!-- Wearable Integration (BPM & SpO2) -->
+                <article
+                  class="feature-row stagger-item"
+                  style="--stagger-index: 12"
+                >
+                  <span class="icon-halo" aria-hidden="true">
+                    <svg class="icon-svg" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="6" />
+                      <polyline points="12 10 12 12 13 13" />
+                      <path
+                        d="m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05"
+                      />
+                      <path
+                        d="m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05"
+                      />
+                    </svg>
+                  </span>
+                  <div class="feature-row__text">
+                    <h3 class="feature-row__title">
+                      Wearable Integration (BPM &amp; SpO2)
+                    </h3>
+                    <p class="feature-row__desc">
+                      Seamless syncing with wearables continuously (through
+                      Google Health Connect) tracks heart rate (BPM) and blood
+                      oxygen saturation (SpO2). Monitoring these vital signs
+                      helps detect subtle physiological drops before a severe
+                      flare-up hits. It gives patients and doctors objective
+                      data on respiratory stability.
+                    </p>
+                  </div>
+                </article>
+
+                <!-- SOS Button & Caregiver Alerts -->
+                <article
+                  class="feature-row stagger-item"
+                  style="--stagger-index: 13"
+                >
+                  <span
+                    class="icon-halo icon-halo--emergency"
+                    aria-hidden="true"
+                  >
+                    <svg class="icon-svg" viewBox="0 0 24 24">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      <path d="M12 8v4" />
+                      <path d="M12 16h.01" />
+                    </svg>
+                  </span>
+                  <div class="feature-row__text">
+                    <h3 class="feature-row__title feature-row__title--sos">
+                      SOS Button &amp; Caregiver Alerts
+                    </h3>
+                    <p class="feature-row__desc">
+                      A one-tap SOS button immediately can notify designated
+                      caregivers during an acute breathing emergency.
+                      Caregivers receive instant alerts so they can step in
+                      quickly when every second counts. This built-in safety net
+                      ensures no patient faces a severe attack alone.
+                    </p>
+                  </div>
+                </article>
+
+                <!-- Daily Quality-of-Life Health Report -->
+                <article
+                  class="feature-row feature-row--full stagger-item"
+                  style="--stagger-index: 14"
+                >
+                  <span class="icon-halo" aria-hidden="true">
+                    <svg class="icon-svg" viewBox="0 0 24 24">
+                      <path
+                        d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                      />
+                      <polyline points="14 2 14 8 20 8" />
+                      <line x1="8" y1="13" x2="16" y2="13" />
+                      <line x1="8" y1="17" x2="13" y2="17" />
+                    </svg>
+                  </span>
+                  <div class="feature-row__text">
+                    <h3 class="feature-row__title">
+                      Daily Quality-of-Life Health Report
+                    </h3>
+                    <p class="feature-row__desc">
+                      The app analyzes vitals, triggers, air quality, and
+                      medication logs to generate a clear daily health summary.
+                      These actionable insights help patients understand what
+                      improves or worsens their breathing. Over time,
+                      data-driven adjustments help elevate overall comfort and
+                      quality of life.
+                    </p>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <!-- Subtle Bridge to Asthma Awareness -->
+            <div
+              class="editorial-bridge stagger-item"
+              style="--stagger-index: 15"
+            >
+              <div class="editorial-bridge__text">
+                <span class="icon-halo" aria-hidden="true">
+                  <svg class="icon-svg" viewBox="0 0 24 24">
+                    <path
+                      d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"
+                    />
+                  </svg>
+                </span>
+                <p class="editorial-bridge__copy">
+                  Want to learn more about asthma care &amp; first aid?
+                </p>
+              </div>
+
+              <button
+                type="button"
+                class="pill-btn pill-btn--tonal-blue tactile"
+                data-go="knowledge"
+                data-particles
+              >
+                <span>Visit Asthma Awareness</span>
+                <svg
+                  class="icon-svg icon-svg--sm morph-arrow-right"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+      <section
+        id="screen-knowledge"
+        class="screen"
+        aria-labelledby="knowledge-hero-heading"
+        hidden
+      >
+        <div class="page-shell">
+          <!-- Brief Skeleton Loading Screen -->
+          <div
+            id="knowledge-skeleton"
+            class="page-skeleton skeleton-stack"
+            aria-hidden="true"
+            hidden
+          >
+            <div class="skeleton-stack">
+              <div class="skeleton-bar" style="width: 240px; height: 34px"></div>
+            </div>
+            <div class="skeleton-rows">
+              <div class="skeleton-feature-row">
+                <div class="skeleton-bar skeleton-icon"></div>
+                <div class="skeleton-lines">
+                  <div class="skeleton-bar" style="width: 65%; height: 18px"></div>
+                  <div class="skeleton-bar" style="width: 94%; height: 14px"></div>
+                </div>
+              </div>
+              <div class="skeleton-feature-row">
+                <div class="skeleton-bar skeleton-icon"></div>
+                <div class="skeleton-lines">
+                  <div class="skeleton-bar" style="width: 60%; height: 18px"></div>
+                  <div class="skeleton-bar" style="width: 90%; height: 14px"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="knowledge-content" class="page-content">
+            <!-- Open Editorial Title: Asthma Awareness -->
+            <div class="knowledge-hero stagger-item" style="--stagger-index: 0">
+              <h1 id="knowledge-hero-heading" class="knowledge-hero__title">
+                Asthma Awareness
+              </h1>
+            </div>
+
+            <div class="knowledge-sections">
+              <!-- What is Asthma? -->
+              <article
+                class="knowledge-block knowledge-block--first stagger-item"
+                style="--stagger-index: 1"
+              >
+                <div class="knowledge-block__header">
+                  <span class="icon-halo" aria-hidden="true">
+                    <svg class="icon-svg" viewBox="0 0 24 24">
+                      <path d="M12 3v7" />
+                      <path
+                        d="M12 10c-2.2 0-4.6 1.1-6.1 3.5-1.3 2.1-1.5 5.4-.4 6.5 1.3 1.3 4.5.3 5.5-2.3V10"
+                      />
+                      <path
+                        d="M12 10c2.2 0 4.6 1.1 6.1 3.5 1.3 2.1 1.5 5.4.4 6.5-1.3 1.3-4.5.3-5.5-2.3V10"
+                      />
+                    </svg>
+                  </span>
+                  <h2 class="knowledge-block__title">What is Asthma?</h2>
+                </div>
+
+                <p class="knowledge-block__body">
+                  Asthma is a chronic respiratory condition affecting at least
+                  300 million people globally where airways become sensitive and
+                  easily inflamed. During a flare-up, the airway lining swells,
+                  surrounding muscles tighten, and extra mucus makes breathing
+                  feel harder.
+                </p>
+
+                <p class="knowledge-callout-line">
+                  With consistent daily care, trigger awareness, and prescribed
+                  inhalers, most people with asthma live active, calm lives.
+                </p>
+              </article>
+
+              <!-- Common Triggers -->
+              <article
+                class="knowledge-block stagger-item"
+                style="--stagger-index: 2"
+              >
+                <div class="knowledge-block__header">
+                  <span class="icon-halo icon-halo--warm" aria-hidden="true">
+                    <svg class="icon-svg" viewBox="0 0 24 24">
+                      <path d="M12 2v2" />
+                      <path d="m4.93 4.93 1.41 1.41" />
+                      <path d="M20 12h2" />
+                      <path d="m19.07 4.93-1.41 1.41" />
+                      <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128" />
+                      <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z" />
+                    </svg>
+                  </span>
+                  <h2 class="knowledge-block__title">Common Triggers</h2>
+                </div>
+
+                <p class="knowledge-block__body">
+                  Everyday environmental irritants can narrow sensitive airways.
+                  Even knowing these common triggers helps you protect people
+                  around you:
+                </p>
+
+                <ul class="trigger-list">
+                  <li class="trigger-item">
+                    <span class="trigger-item__dot" aria-hidden="true"></span>
+                    <span>Dust</span>
+                  </li>
+                  <li class="trigger-item">
+                    <span class="trigger-item__dot" aria-hidden="true"></span>
+                    <span>Air Pollution / AQI</span>
+                  </li>
+                  <li class="trigger-item">
+                    <span class="trigger-item__dot" aria-hidden="true"></span>
+                    <span>Smoke</span>
+                  </li>
+                  <li class="trigger-item">
+                    <span class="trigger-item__dot" aria-hidden="true"></span>
+                    <span>
+                      Allergens
+                      <span class="trigger-item__sub"
+                        >(pollen, pet dander, mold)</span
+                      >
+                    </span>
+                  </li>
+                  <li class="trigger-item">
+                    <span class="trigger-item__dot" aria-hidden="true"></span>
+                    <span>Weather Changes</span>
+                  </li>
+                </ul>
+              </article>
+
+              <!-- Common Symptoms -->
+              <article
+                class="knowledge-block stagger-item"
+                style="--stagger-index: 3"
+              >
+                <div class="knowledge-block__header">
+                  <span class="icon-halo" aria-hidden="true">
+                    <svg class="icon-svg" viewBox="0 0 24 24">
+                      <path
+                        d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+                      />
+                      <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" />
+                    </svg>
+                  </span>
+                  <h2 class="knowledge-block__title">Common Symptoms</h2>
+                </div>
+
+                <div class="symptoms-list">
+                  <div class="symptom-item">
+                    <h3 class="symptom-item__title">Wheezing</h3>
+                    <p class="symptom-item__desc">
+                      A soft whistling or squeaking sound when exhaling through
+                      narrowed airways.
+                    </p>
+                  </div>
+                  <div class="symptom-item">
+                    <h3 class="symptom-item__title">Shortness of Breath</h3>
+                    <p class="symptom-item__desc">
+                      Feeling unable to catch a full, comfortable breath during
+                      rest or light effort.
+                    </p>
+                  </div>
+                  <div class="symptom-item">
+                    <h3 class="symptom-item__title">Chest Tightness</h3>
+                    <p class="symptom-item__desc">
+                      A squeezing or heavy sensation across the chest wall.
+                    </p>
+                  </div>
+                  <div class="symptom-item">
+                    <h3 class="symptom-item__title">Persistent Coughing</h3>
+                    <p class="symptom-item__desc">
+                      Ongoing dry or mucus-producing cough, often noticeable at
+                      night or early morning.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Basic First-Aid & Emergency Steps -->
+              <article
+                class="knowledge-block knowledge-block--emergency stagger-item"
+                style="--stagger-index: 4"
+              >
+                <div class="knowledge-block__header">
+                  <span
+                    class="icon-halo icon-halo--emergency"
+                    aria-hidden="true"
+                  >
+                    <svg class="icon-svg" viewBox="0 0 24 24">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      <path d="M12 8v8" />
+                      <path d="M8 12h8" />
+                    </svg>
+                  </span>
+                  <h2 class="knowledge-block__title">
+                    Basic First-Aid &amp; Emergency Steps
+                  </h2>
+                  <span class="emergency-label">Emergency Guide</span>
+                </div>
+
+                <ol class="first-aid-steps">
+                  <li class="first-aid-step">
+                    <span class="step-number-badge" aria-hidden="true">1</span>
+                    <span class="first-aid-step__text">
+                      Stay calm and reassure the person
+                    </span>
+                  </li>
+                  <li class="first-aid-step">
+                    <span class="step-number-badge" aria-hidden="true">2</span>
+                    <span class="first-aid-step__text">
+                      Help them sit upright (do not lie flat)
+                    </span>
+                  </li>
+                  <li class="first-aid-step">
+                    <span class="step-number-badge" aria-hidden="true">3</span>
+                    <span class="first-aid-step__text">
+                      Use their reliever inhaler as prescribed
+                    </span>
+                  </li>
+                  <li class="first-aid-step">
+                    <span class="step-number-badge" aria-hidden="true">4</span>
+                    <span class="first-aid-step__text">
+                      Seek emergency medical help immediately if symptoms do not
+                      improve
+                    </span>
+                  </li>
+                </ol>
+              </article>
+            </div>
+
+            <!-- Open Bottom Share Callout -->
+            <div class="share-callout stagger-item" style="--stagger-index: 5">
+              <div class="share-callout__copy">
+                <h2 class="share-callout__title">
+                  Know someone with asthma? Share Aerion with them
+                </h2>
+                <p class="share-callout__sub">
+                  Help them stay prepared with AQI alerts, medication reminders,
+                  and caregiver support on Android.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                class="pill-btn pill-btn--download tactile"
+                data-go="download"
+                data-particles
+              >
+                <span>Go to App Download</span>
+                <svg
+                  class="icon-svg icon-svg--sm morph-arrow-right"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+   
+    <footer id="site-footer" class="site-footer" hidden>
+      <div class="site-footer__inner">
+        <span class="site-footer__copyright">&copy; 2026 Aerion.</span>
+
+        <div class="site-footer__actions">
+          <button
+            type="button"
+            id="footer-about-btn"
+            class="footer-pill-trigger tactile"
+            data-pill-trigger="about"
+            data-particles
+            aria-expanded="false"
+            aria-controls="popover-about"
+          >
+            <span>About Us</span>
+            <svg class="morph-plus" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5v14" />
+              <path d="M5 12h14" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="footer-contact-btn"
+            class="footer-pill-trigger tactile"
+            data-pill-trigger="contact"
+            data-particles
+            aria-expanded="false"
+            aria-controls="popover-contact"
+          >
+            <span>Want to Contact us?</span>
+            <svg class="morph-plus" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5v14" />
+              <path d="M5 12h14" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Transparent Click-Outside Layer (Zero Background Blur) -->
+    <div id="pill-backdrop" class="pill-backdrop" aria-hidden="true"></div>
+
+    <!-- Compact Origin-Aware Popup: About Us -->
+    <div
+      id="popover-about"
+      class="pill-popover"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="popover-about-title"
+      hidden
+    >
+      <div class="pill-popover__inner">
+        <div class="pill-popover__header">
+          <h2 id="popover-about-title" class="pill-popover__title">About Us</h2>
+          <button
+            type="button"
+            class="pill-popover__close tactile"
+            data-pill-close
+            aria-label="Close About Us"
+          >
+            <svg class="icon-svg icon-svg--sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <p class="pill-popover__subtitle">
+          Created with love and care by
+          <strong class="orvex-mark">Orvex</strong>
+        </p>
+
+        <div class="about-members-grid">
+          <div class="about-member-col">
+            <span class="pill-popover__name">Milin Shah</span>
+            <a
+              href="https://www.linkedin.com/in/milin-shahh"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="linkedin-link-inline"
+              aria-label="Milin Shah LinkedIn"
+            >
+              <svg
+                class="icon-svg icon-svg--sm"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                />
+                <rect width="4" height="12" x="2" y="9" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+
+          <div class="about-member-col">
+            <span class="pill-popover__name">Nevil Patel</span>
+            <a
+              href="https://www.linkedin.com/in/nevilpatel90"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="linkedin-link-inline"
+              aria-label="Nevil Patel LinkedIn"
+            >
+              <svg
+                class="icon-svg icon-svg--sm"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                />
+                <rect width="4" height="12" x="2" y="9" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compact Origin-Aware Popup: Want to Contact us? -->
+    <div
+      id="popover-contact"
+      class="pill-popover"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="popover-contact-title"
+      hidden
+    >
+      <div class="pill-popover__inner">
+        <div class="pill-popover__header">
+          <h2 id="popover-contact-title" class="pill-popover__title">
+            Want to Contact us?
+          </h2>
+          <button
+            type="button"
+            class="pill-popover__close tactile"
+            data-pill-close
+            aria-label="Close Contact Us"
+          >
+            <svg class="icon-svg icon-svg--sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="contact-members-list">
+          <div class="contact-member-row">
+            <span class="pill-popover__name">Milin Shah</span>
+            <a href="mailto:milinshah247@gmail.com" class="contact-email-link">
+              milinshah247@gmail.com
+            </a>
+          </div>
+
+          <div class="contact-member-row">
+            <span class="pill-popover__name">Nevil Patel</span>
+            <a
+              href="mailto:patelnevil117713@gmail.com"
+              class="contact-email-link"
+            >
+              patelnevil117713@gmail.com
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script defer src="./js/config.js"></script>
+    <script defer src="./js/app.js"></script>
+  </body>
+</html>

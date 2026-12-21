@@ -10,9 +10,6 @@
   <a href="https://aerion-asthma.aerion-live-2026.workers.dev">
     <img src="https://img.shields.io/badge/Live%20Website-Visit%20Aerion-5B9BD5?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Live Website" />
   </a>
-  <a href="https://stores-pottery-finished-mtv.trycloudflare.com/Aerion-release.apk">
-    <img src="https://img.shields.io/badge/Download-Android%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download Android APK" />
-  </a>
   <a href="https://github.com/NevilPatel-31/Aerion-web-download">
     <img src="https://img.shields.io/badge/Website%20Repo-GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="Website Repository" />
   </a>
@@ -37,6 +34,8 @@
 | --- | --- |
 | **Live Website** | [aerion-asthma.aerion-live-2026.workers.dev](https://aerion-asthma.aerion-live-2026.workers.dev) |
 | **Application Repository** | [milins369/Asthma-Care-Emergency](https://github.com/milins369/Asthma-Care-Emergency) |
+
+> **Note:** To download the Aerion Android app, please visit the [Live Website](https://aerion-asthma.aerion-live-2026.workers.dev).
 
 ---
 

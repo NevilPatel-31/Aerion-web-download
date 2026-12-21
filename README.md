@@ -36,7 +36,6 @@
 | Resource | Link |
 | --- | --- |
 | **Live Website** | [aerion-asthma.aerion-live-2026.workers.dev](https://aerion-asthma.aerion-live-2026.workers.dev) |
-| **Android App (APK Download)** | [Download Aerion Release APK]([https://stores-pottery-finished-mtv.trycloudflare.com/Aerion-release.apk](https://github.com/milins369/Asthma-Care-Emergency/releases/latest/download/Aerion-release.apk)) |
 | **Application Repository** | [milins369/Asthma-Care-Emergency](https://github.com/milins369/Asthma-Care-Emergency) |
 
 ---

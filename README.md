@@ -123,7 +123,7 @@ flowchart LR
 
 ## How to Install the Android App
 
-1. Open the [**Aerion APK Download Link**](https://stores-pottery-finished-mtv.trycloudflare.com/Aerion-release.apk) on your Android device (or visit the [official download website](https://aerion-asthma.aerion-live-2026.workers.dev)).
+1. Visit the [**official download website**](https://aerion-asthma.aerion-live-2026.workers.dev)).
 2. Allow **Install unknown apps** if prompted by Android.
 3. Launch **Aerion**, grant approximate foreground location access for local AQI alerts, and sign up as a **Patient** or link with a **Patient Link Code** as a **Caregiver**.
 
